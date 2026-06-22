@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banuka Ishara Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+      
+        <section class="hero">
+            <img src="./Picture1.png" alt="Banuka Ishara">
+
+            <h1>BANUKA ISHARA</h1>
+            <h3>Software Developer</h3>
+        </section>
+
+       
+        <section class="about">
+            <h2>About Me</h2>
+
+            <p>
+                Passionate Software Developer with experience in
+                HTML, CSS, JavaScript, React.js, Node.js and modern
+                web technologies.
+            </p>
+        </section>
+
+        
+        <section class="upload-section">
+
+            <h2>Upload CV</h2>
+
+            <div class="upload-box">
+                <p>Select your CV PDF file</p>
+
+                <input
+                    type="file"
+                    id="cvInput"
+                    accept=".pdf"
+                >
+                <br>
+
+                <button onclick="uploadCV()">
+                    Upload CV
+                </button>
+                <p id="statusMessage"></p>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+        async function uploadCV() {
+            const fileInput = document.getElementById('cvInput');
+            const statusMsg = document.getElementById('statusMessage');
+            
+            
+            if (fileInput.files.length === 0) {
+                statusMsg.innerText = "Please select a file first!";
+                statusMsg.style.color = "red";
+                return;
+            }
+
+            const file = fileInput.files[0];
+            
+           
+         /*    if (file.size > 5242880) { 
+                statusMsg.innerText = "File size exceeds the 5MB limit!";
+                statusMsg.style.color = "red";
+                return;
+            } */
+
+            statusMsg.innerText = "Uploading as a Stream...";
+            statusMsg.style.color = "blue";
+
+            try {
+                
+                const response = await fetch('http://localhost:3000/upload', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/pdf'
+                    },
+                    body: file
+                });
+
+                const result = await response.json();
+                
+                if (response.ok) {
+                    statusMsg.innerText = "" + result.message;
+                    statusMsg.style.color = "green";
+                } else {
+                    statusMsg.innerText = "Upload failed: " + result.error;
+                    statusMsg.style.color = "red";
+                }
+            } catch (error) {
+                statusMsg.innerText = "Error connecting to backend server!";
+                statusMsg.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
